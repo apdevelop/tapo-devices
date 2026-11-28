@@ -43,11 +43,14 @@ await bulb.SetParametersAsync(
 
 | Device     |   Description                                                                             |   FW Version                     | 
 |:----------:|:------------------------------------------------------------------------------------------|:--------------------------------:|
-| **P110**  |[Mini Smart Wi-Fi Socket, Energy Monitoring](https://www.tp-link.com/en/home-networking/smart-plug/tapo-p110/) | 1.3.0 Build 230905 Rel.152200<br>1.3.1 Build 240621 Rel.162048 |
+| **P110**  |[Mini Smart Wi-Fi Socket, Energy Monitoring](https://www.tp-link.com/en/home-networking/smart-plug/tapo-p110/) | 1.3.0 Build 230905 Rel.152200<br>1.3.1 Build 240621 Rel.162048<br>1.4.0 Build 251020 Rel.161559<br>1.4.8 Build 260804 Rel.045837 |
 | **P300**  |[Smart Wi-Fi Power Strip](https://www.tp-link.com/en/home-networking/smart-plug/tapo-p300/) | 1.0.15 Build 231130 Rel.122554  |
 | **L510**  |[Smart Wi-Fi Light Bulb, Dimmable](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l510e/)    | 1.1.0 Build 230721 Rel.224802 |
 | **L530**  |[Smart Wi-Fi Light Bulb, Multicolor](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l530e/)  | 1.1.0 Build 230721 Rel.224802 |
 | **L535B**  |[Smart Wi-Fi Light Bulb, Multicolor](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l535b/)  | 1.1.5 Build 240328 Rel.194528 |
+
+**Notice**
+For devices with latest firmware versions (starting from 1.4.0 for P110) you must manually re-enable legacy compatibility in the Tapo mobile app (Me > Third-Party Services > Third-Party Compatibility).
 
 ### Features
 * Asynchronous only set of methods for devices control
@@ -55,7 +58,8 @@ await bulb.SetParametersAsync(
 * NET 5.0 assembly without additional dependencies
 
 ### TODOs
-* Implement as .NET8 / .NET Standard 2.0 library
+* Implement as .NET8 / .NET10 / .NET Standard 2.0 library
+* Support for TPAP (TP-Link Application Protocol)
 * Support for more of device features
 * Support for more device types
 * API documentation
@@ -67,5 +71,6 @@ await bulb.SetParametersAsync(
 * [Kostiantyn's Blog: Connecting to Tapo lamps from F#](https://sharovarskyi.com/blog/posts/fsharp-tapo-lamps/)
 * [KHome.TapoLights](https://github.com/kostya9/KHome.TapoLights)
 * [PyP100 Python library](https://github.com/fishbigger/TapoP100)
+* [tapo-voltage-monitor](https://github.com/KartoshaHv/tapo-voltage-monitor)
 * [TapoSharp is a .NET implementation of the Tapo Smart Plug API](https://github.com/Cirx08/TapoSharp)
 * [TapoPlugAPI](https://pypi.org/project/tapo-plug/)

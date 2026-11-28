@@ -16,6 +16,8 @@ namespace TapoDevicesDemoApp
             // 1. Simple control of devices
             await ControlPlug(plug);
             await ControlBulb(bulb);
+
+            Console.ReadKey();
         }
 
         private static async Task ControlPlug(TapoDevices.TapoPlug plug)
@@ -23,9 +25,10 @@ namespace TapoDevicesDemoApp
             await plug.ConnectAsync();
 
             var plugInfo = await plug.GetInfoAsync();
-            Console.WriteLine($"{plugInfo.Type}  {plugInfo.Model}  '{plugInfo.Nickname}'");
+            Console.WriteLine($"{plugInfo.Type}  {plugInfo.Model} [{plugInfo.Avatar}] '{plugInfo.Nickname}'");
             Console.WriteLine($"HW={plugInfo.HardwareVersion}  FW={plugInfo.FirmwareVersion}");
             Console.WriteLine($"IP={plugInfo.IPAddress}  MAC={plugInfo.MacAddress}  SSID ='{plugInfo.SSID}'  RSSI={plugInfo.Rssi}");
+            Console.WriteLine($"Power ON={plugInfo.DeviceOn}    ON time={plugInfo.OnTime}");
 
             var deviceTime = await plug.GetDeviceTimeAsync();
             Console.WriteLine($"Time={DateTimeOffset.FromUnixTimeSeconds(deviceTime.Timestamp).LocalDateTime} UTC{(deviceTime.TimeDiff >= 0 ? "+" : "")}{deviceTime.TimeDiff / 60} '{deviceTime.Region}'");
@@ -40,6 +43,9 @@ namespace TapoDevicesDemoApp
 
             if (plugInfo.Model == "P110") // P100 and P300 does not support Energy Usage
             {
+                var energyMeterData = await plug.GetEnergyMeterDataAsync(); // Can be not supported in particular versions
+                Console.WriteLine($"Voltage={energyMeterData.VoltageVolts:0.0} V  Current={energyMeterData.CurrentAmperes:0.000} A  Power={energyMeterData.PowerWatts:0.0} W  Energy={energyMeterData.EnergyWattsHours:0.0} Wh");
+
                 var plugEnergy = await plug.GetEnergyUsageAsync(); // TODO: feature support checking inside TapoPlug class
                 Console.WriteLine($"Power={plugEnergy.CurrentPowerWatts:0.0} W");
                 Console.WriteLine($" Today: {plugEnergy.TodayEnergykWh:0.000} kWh  {plugEnergy.TodayRuntime.TotalHours:0.0} h");

@@ -92,6 +92,12 @@ namespace TapoDevices
 
             [JsonPropertyName("device_on")]
             public bool DeviceOn { get; set; }
+
+            [JsonPropertyName("on_time")]
+            public uint OnTimeSeconds { get; set; }
+
+            [JsonIgnore]
+            public TimeSpan OnTime => TimeSpan.FromSeconds(OnTimeSeconds);
         }
 
         public class ResultBulb : Result

@@ -38,6 +38,12 @@ namespace TapoDevices
             return await PostSecuredAsync<TapoRequest<GetEnergyUsage.Params>, GetEnergyUsage.ResultPlug>(request);
         }
 
+        public async Task<GetEnergyMeterData.ResultPlug> GetEnergyMeterDataAsync()
+        {
+            var request = GetEnergyMeterData.CreateRequest();
+            return await PostSecuredAsync<TapoRequest<GetEnergyMeterData.Params>, GetEnergyMeterData.ResultPlug>(request);
+        }
+
         public async Task<GetLedInfo.ResultPlug> GetLedInfoAsync()
         {
             var request = GetLedInfo.CreateRequest();
