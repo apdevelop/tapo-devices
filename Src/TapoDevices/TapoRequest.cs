@@ -2,7 +2,7 @@
 
 namespace TapoDevices
 {
-    class TapoRequest<TParams>
+    public class TapoRequest<TParams>
     {
         [JsonPropertyName("method")]
         public string Method { get; set; }

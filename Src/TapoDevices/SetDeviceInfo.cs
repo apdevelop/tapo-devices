@@ -4,6 +4,8 @@ namespace TapoDevices
 {
     public class SetDeviceInfo
     {
+        public const string Method = "set_device_info";
+
         public class Params
         {
             [JsonPropertyName("device_on")]
@@ -56,9 +58,9 @@ namespace TapoDevices
         }
 
         internal static TapoRequest<Params> CreateRequest(Params parameters) =>
-            Utils.CreateTapoRequest("set_device_info", parameters);
+            Utils.CreateTapoRequest(Method, parameters);
 
         internal static TapoRequest<ParamsBulb> CreateRequest(ParamsBulb parameters) =>
-            Utils.CreateTapoRequest("set_device_info", parameters);
+            Utils.CreateTapoRequest(Method, parameters);
     }
 }

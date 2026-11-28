@@ -3,23 +3,23 @@ using System.Threading.Tasks;
 
 namespace TapoDevicesDemoApp
 {
-    class Program
+    static class Program
     {
-        private static TapoDevices.TapoDeviceFactory factory;
-
         static async Task Main(string[] args)
         {
-            // Tapo account credentials (email and password) from command line
-            factory = new TapoDevices.TapoDeviceFactory(args[0], args[1]);
+            // Tapo account credentials (email and password) from command line arguments
+            var factory = new TapoDevices.TapoDeviceFactory(args[0], args[1]);
 
-            await ControlBulb("192.168.1.90");
-            await ControlPlug("192.168.1.91");
+            var plug = factory.CreatePlug("192.168.1.234", TimeSpan.FromSeconds(3));
+            var bulb = factory.CreateBulb("192.168.1.75");
+
+            // 1. Simple control of devices
+            await ControlPlug(plug);
+            await ControlBulb(bulb);
         }
 
-        private static async Task ControlPlug(string ipAddress)
+        private static async Task ControlPlug(TapoDevices.TapoPlug plug)
         {
-            // Connect to device with specified IP address
-            var plug = factory.CreatePlug(ipAddress, TimeSpan.FromSeconds(3));
             await plug.ConnectAsync();
 
             var plugInfo = await plug.GetInfoAsync();
@@ -37,8 +37,8 @@ namespace TapoDevicesDemoApp
             Console.WriteLine($"Usage={usage.TimeUsage.Today}/{usage.TimeUsage.Past7}/{usage.TimeUsage.Past30}");
 
             await plug.TurnOnAsync(); // TODO: P300 support with child devices
-                                  
-            if (plugInfo.Model == "P110") // P100 and P300 do not support Energy Usage
+
+            if (plugInfo.Model == "P110") // P100 and P300 does not support Energy Usage
             {
                 var plugEnergy = await plug.GetEnergyUsageAsync(); // TODO: feature support checking inside TapoPlug class
                 Console.WriteLine($"Power={plugEnergy.CurrentPowerWatts:0.0} W");
@@ -55,13 +55,13 @@ namespace TapoDevicesDemoApp
                 Console.WriteLine($"Rule: '{rules.Rules[0].Id}' remain: {rules.Rules[0].Remain} s");
             }
 
-            await plug.TurnOffWithDelayAsync(TimeSpan.FromSeconds(5));
+            await Task.Delay(TimeSpan.FromSeconds(6));
+            await plug.TurnOffWithDelayAsync(TimeSpan.FromSeconds(2));
+            await Task.Delay(TimeSpan.FromSeconds(3));
         }
 
-        private static async Task ControlBulb(string ipAddress)
+        private static async Task ControlBulb(TapoDevices.TapoBulb bulb)
         {
-            // Connect to device with specified IP address
-            var bulb = factory.CreateBulb(ipAddress);
             await bulb.ConnectAsync();
 
             // Read and display device information

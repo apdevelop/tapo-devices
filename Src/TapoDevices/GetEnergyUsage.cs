@@ -5,6 +5,8 @@ namespace TapoDevices
 {
     public class GetEnergyUsage
     {
+        public const string Method = "get_energy_usage";
+
         public class Params
         {
 
@@ -26,7 +28,8 @@ namespace TapoDevices
             /// <summary>
             /// Current day runtime.
             /// </summary>
-            public TimeSpan TodayRuntime => TimeSpan.FromMinutes(this.TodayRuntimeMinutes);
+            [JsonIgnore]
+            public TimeSpan TodayRuntime => TimeSpan.FromMinutes(TodayRuntimeMinutes);
 
             /// <summary>
             /// Current month runtime, in minutes.
@@ -37,7 +40,8 @@ namespace TapoDevices
             /// <summary>
             /// Current month runtime.
             /// </summary>
-            public TimeSpan MonthRuntime => TimeSpan.FromMinutes(this.MonthRuntimeMinutes);
+            [JsonIgnore]
+            public TimeSpan MonthRuntime => TimeSpan.FromMinutes(MonthRuntimeMinutes);
 
             /// <summary>
             /// Current day energy, Wh.
@@ -48,7 +52,8 @@ namespace TapoDevices
             /// <summary>
             /// Current day energy, kWh.
             /// </summary>
-            public double TodayEnergykWh => this.TodayEnergy / 1000.0;
+            [JsonIgnore]
+            public double TodayEnergykWh => TodayEnergy / 1000.0;
 
             /// <summary>
             /// Current month energy, Wh.
@@ -59,7 +64,8 @@ namespace TapoDevices
             /// <summary>
             /// Current month energy, kWh.
             /// </summary>
-            public double MonthEnergykWh => this.MonthEnergy / 1000.0;
+            [JsonIgnore]
+            public double MonthEnergykWh => MonthEnergy / 1000.0;
 
             /// <summary>
             /// Current power, mW.
@@ -70,10 +76,11 @@ namespace TapoDevices
             /// <summary>
             /// Current power, W.
             /// </summary>
-            public double CurrentPowerWatts => this.CurrentPowerMilliwatts / 1000.0;
+            [JsonIgnore]
+            public double CurrentPowerWatts => CurrentPowerMilliwatts / 1000.0;
         }
 
         internal static TapoRequest<Params> CreateRequest() =>
-            Utils.CreateTapoRequest<Params>("get_energy_usage", null);
+            Utils.CreateTapoRequest<Params>(Method, null);
     }
 }

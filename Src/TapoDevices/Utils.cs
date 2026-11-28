@@ -9,16 +9,17 @@ namespace TapoDevices
     {
         public const string JsonMediaType = "application/json";
 
-        private static readonly JsonSerializerOptions SerializerOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
         private static long MillisecondsNow =>
-            (long)Math.Round((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds);
+            (long)(DateTime.UtcNow - DateTime.UnixEpoch).TotalMilliseconds;
 
-        public static bool ByteArraysEqual(ReadOnlySpan<byte> a1, ReadOnlySpan<byte> a2) => 
+        public static bool ByteArraysEqual(ReadOnlySpan<byte> a1, ReadOnlySpan<byte> a2) =>
             a1.SequenceEqual(a2);
 
         // Convert.ToHexString implementation for .NET Standard2.0
-        public static string ToHexString(byte[] bytes) => String.Join(String.Empty, bytes.Select(b => b.ToString("X2")));
+        public static string ToHexString(byte[] bytes) =>
+            string.Join(string.Empty, bytes.Select(b => b.ToString("X2")));
 
         public static TapoRequest<TParams> CreateTapoRequest<TParams>(string method, TParams parameters)
         {
@@ -49,7 +50,7 @@ namespace TapoDevices
 
         public static TapoRequest<SecurePassthrough.Params> SecureEncode<TRequest>(ICryptoTransform encryptor, TRequest request)
         {
-            var requestSerializedBytes = Utils.Serialize(request);
+            var requestSerializedBytes = Serialize(request);
             var secured = Convert.ToBase64String(encryptor.TransformFinalBlock(requestSerializedBytes, 0, requestSerializedBytes.Length));
             return SecurePassthrough.CreateRequest(new SecurePassthrough.Params { Request = secured });
         }
@@ -58,7 +59,7 @@ namespace TapoDevices
         {
             var responseBytes = Convert.FromBase64String(response.Response);
             var decrypted = decryptor.TransformFinalBlock(responseBytes, 0, responseBytes.Length);
-            var deserialized = Utils.Deserialize<TapoResponse<TResult>>(decrypted);
+            var deserialized = Deserialize<TapoResponse<TResult>>(decrypted);
             return deserialized;
         }
     }

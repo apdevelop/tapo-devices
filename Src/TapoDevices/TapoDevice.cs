@@ -82,7 +82,7 @@ namespace TapoDevices
         /// Connect to device using Tapo account credentials.
         /// </summary>
         /// <returns>Task representing connection.</returns>
-        public async Task ConnectAsync()
+        public async Task<TapoDevice> ConnectAsync()
         {
             var localSeed = GenerateLocalSeed();
 
@@ -119,6 +119,8 @@ namespace TapoDevices
             {
                 throw new InvalidOperationException("Error while performing handshake.");
             }
+
+            return this; // TODO: return actual device class
         }
 
         private static byte[] GenerateLocalSeed()

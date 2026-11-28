@@ -6,6 +6,8 @@ namespace TapoDevices
 {
     public class GetDeviceInfo
     {
+        public const string Method = "get_device_info";
+
         public class Params
         {
 
@@ -53,7 +55,7 @@ namespace TapoDevices
             public string SSIDEncoded { get; set; }
 
             [JsonIgnore]
-            public string SSID => Encoding.UTF8.GetString(Convert.FromBase64String(this.SSIDEncoded));
+            public string SSID => Encoding.UTF8.GetString(Convert.FromBase64String(SSIDEncoded));
 
             [JsonPropertyName("rssi")]
             public int Rssi { get; set; }
@@ -83,7 +85,7 @@ namespace TapoDevices
             public string NicknameEncoded { get; set; }
 
             [JsonIgnore]
-            public string Nickname => Encoding.UTF8.GetString(Convert.FromBase64String(this.NicknameEncoded));
+            public string Nickname => Encoding.UTF8.GetString(Convert.FromBase64String(NicknameEncoded));
 
             [JsonPropertyName("has_set_location_info")]
             public bool HasSetLocationInfo { get; set; }
@@ -111,6 +113,6 @@ namespace TapoDevices
         }
 
         internal static TapoRequest<Params> CreateRequest() =>
-            Utils.CreateTapoRequest<Params>("get_device_info", null);
+            Utils.CreateTapoRequest<Params>(Method, null);
     }
 }
