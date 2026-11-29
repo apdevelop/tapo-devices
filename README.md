@@ -1,6 +1,6 @@
 # Tapo Devices
 
-The C# .NET5 library for basic controlling of some types of **TP-Link Tapo** devices 
+The C# .NET8 library for basic controlling of some types of **TP-Link Tapo** devices 
 in local network without using TP-Link Cloud features. Device must be registered and has known IP address.
 
 This project is mostly experimental and based on undocumented API features.
@@ -55,13 +55,14 @@ For devices with latest firmware versions (starting from 1.4.0 for P110) you mus
 ### Features
 * Asynchronous only set of methods for devices control
 * Generic types for requests/responses
-* NET 5.0 assembly without additional dependencies
+* NET 8.0 assembly without additional dependencies
 
 ### TODOs
-* Implement as .NET8 / .NET10 / .NET Standard 2.0 library
+* Target .NET10 and .NET Standard 2.0
 * Support for TPAP (TP-Link Application Protocol)
 * Support for more of device features
 * Support for more device types
+* Bridge to MQTT broker
 * API documentation
 * Nuget package
 

@@ -125,9 +125,7 @@ namespace TapoDevices
 
         private static byte[] GenerateLocalSeed()
         {
-            var bytes = new byte[16];
-            new RNGCryptoServiceProvider().GetBytes(bytes);
-            return bytes;
+            return RandomNumberGenerator.GetBytes(16);
         }
 
         private static byte[] CreateAuthHash(string username, string password)
