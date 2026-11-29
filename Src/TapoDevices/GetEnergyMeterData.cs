@@ -22,7 +22,7 @@ namespace TapoDevices
             /// Current, mA.
             /// </summary>
             [JsonPropertyName("current_ma")]
-            public int CurrentMilliamperes { get; set; }
+            public int CurrentMilliamperes { get; init; }
 
             /// <summary>
             /// Current, A.
@@ -34,7 +34,7 @@ namespace TapoDevices
             /// Voltage, mV.
             /// </summary>
             [JsonPropertyName("voltage_mv")]
-            public int VoltageMillivolts { get; set; }
+            public int VoltageMillivolts { get; init; }
 
             /// <summary>
             /// Voltage, V.
@@ -46,7 +46,7 @@ namespace TapoDevices
             /// Power, mW.
             /// </summary>
             [JsonPropertyName("power_mw")]
-            public int PowerMilliwatts { get; set; }
+            public int PowerMilliwatts { get; init; }
 
             /// <summary>
             /// Power, W.
@@ -58,7 +58,7 @@ namespace TapoDevices
             /// Energy, Wh.
             /// </summary>
             [JsonPropertyName("energy_wh")]
-            public int EnergyWattsHours { get; set; }
+            public int EnergyWattsHours { get; init; }
         }
 
         internal static TapoRequest<Params> CreateRequest() =>

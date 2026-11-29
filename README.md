@@ -45,12 +45,12 @@ await bulb.SetParametersAsync(
 |:----------:|:------------------------------------------------------------------------------------------|:--------------------------------:|
 | **P110**  |[Mini Smart Wi-Fi Socket, Energy Monitoring](https://www.tp-link.com/en/home-networking/smart-plug/tapo-p110/) | 1.3.0 Build 230905 Rel.152200<br>1.3.1 Build 240621 Rel.162048<br>1.4.0 Build 251020 Rel.161559<br>1.4.8 Build 260804 Rel.045837 |
 | **P300**  |[Smart Wi-Fi Power Strip](https://www.tp-link.com/en/home-networking/smart-plug/tapo-p300/) | 1.0.15 Build 231130 Rel.122554  |
-| **L510**  |[Smart Wi-Fi Light Bulb, Dimmable](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l510e/)    | 1.1.0 Build 230721 Rel.224802 |
+| **L510**  |[Smart Wi-Fi Light Bulb, Dimmable](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l510e/)    | 1.1.0 Build 230721 Rel.224802<br>1.1.1 Build 240623 Rel.114041<br>1.4.1 Build 260904 Rel.212342<br>1.4.2 Build 261019 Rel.171821 |
 | **L530**  |[Smart Wi-Fi Light Bulb, Multicolor](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l530e/)  | 1.1.0 Build 230721 Rel.224802 |
 | **L535B**  |[Smart Wi-Fi Light Bulb, Multicolor](https://www.tp-link.com/en/home-networking/smart-bulb/tapo-l535b/)  | 1.1.5 Build 240328 Rel.194528 |
 
 **Notice**
-For devices with latest firmware versions (starting from 1.4.0 for P110) you must manually re-enable legacy compatibility in the Tapo mobile app (Me > Third-Party Services > Third-Party Compatibility).
+For devices with latest firmware versions (starting from 1.4.0) you must manually enable legacy/3rd party compatibility in the Tapo mobile app (Me > Third-Party Services > Third-Party Compatibility).
 
 ### Features
 * Asynchronous only set of methods for devices control

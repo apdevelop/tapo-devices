@@ -17,19 +17,19 @@ namespace TapoDevices
         public class ResultBulb : Result
         {
             [JsonPropertyName("time_usage")]
-            public TimeUsage TimeUsage { get; set; }
+            public TimeUsage TimeUsage { get; init; } = null!;
 
             [JsonPropertyName("power_usage")]
-            public TimeUsage PowerUsage { get; set; }
+            public TimeUsage PowerUsage { get; init; } = null!;
 
             [JsonPropertyName("saved_power")]
-            public TimeUsage SavedPower { get; set; }
+            public TimeUsage SavedPower { get; init; } = null!;
         }
 
         public class ResultPlug : Result
         {
             [JsonPropertyName("time_usage")]
-            public TimeUsage TimeUsage { get; set; }
+            public TimeUsage TimeUsage { get; init; } = null!;
         }
 
         internal static TapoRequest<Params> CreateRequest() =>

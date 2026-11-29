@@ -2,13 +2,16 @@
 
 namespace TapoDevices
 {
-    enum ErrorCode : int
+    enum ErrorCode
     {
         [Description("Success")]
         Success = 0,
 
-        [Description("Secure passthrough protocol deperecated for KLAP")]
+        [Description("Secure passthrough protocol deprecated for KLAP")]
         SecurePassthroughDepreacted = 1003,
+
+        [Description("Incorrect request parameters")]
+        IncorrectRequestParameters = -1001,
 
         [Description("Incorrect request")]
         IncorrectRequest = -1002,

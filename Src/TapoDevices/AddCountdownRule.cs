@@ -10,22 +10,22 @@ namespace TapoDevices
             /// Is rule enabled.
             /// </summary>
             [JsonPropertyName("enable")]
-            public bool Enable { get; set; }
+            public bool Enable { get; init; }
 
             /// <summary>
             /// Delay before changing state, in seconds.
             /// </summary>
             [JsonPropertyName("delay")]
-            public int Delay { get; set; }
+            public int Delay { get; init; }
 
             [JsonPropertyName("desired_states")]
-            public ParamsStates DesiredStates { get; set; }
+            public ParamsStates DesiredStates { get; init; } = null!;
         }
 
         public class ParamsStates
         {
             [JsonPropertyName("on")]
-            public bool On { get; set; }
+            public bool On { get; init; }
         }
 
         public class Result

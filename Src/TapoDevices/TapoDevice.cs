@@ -4,7 +4,6 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,19 +19,15 @@ namespace TapoDevices
 
         private readonly string password;
 
-        private readonly TimeSpan defaultTimeout = TimeSpan.FromSeconds(5);
-
         private readonly HttpClient client;
 
-        private readonly CookieContainer cookies;
+        private string? token;
 
-        private string token;
+        private ICryptoTransform? encryptor;
 
-        private ICryptoTransform encryptor;
+        private ICryptoTransform? decryptor;
 
-        private ICryptoTransform decryptor;
-
-        private KlapCipher klapSession;
+        private KlapCipher? klapSession;
 
         /// <summary>
         /// Creates an instance of connection to Tapo device.
@@ -49,18 +44,16 @@ namespace TapoDevices
         {
             this.username = username;
             this.password = password;
-            this.defaultTimeout = defaultTimeout;
 
-            this.cookies = new CookieContainer();
             var handler = new HttpClientHandler
             {
-                CookieContainer = cookies
+                CookieContainer = new CookieContainer(),
             };
 
-            this.client = new HttpClient(handler)
+            client = new HttpClient(handler)
             {
-                Timeout = this.defaultTimeout,
-                BaseAddress = new Uri($"http://{ipAddress}/app/"), // ending slash must be here
+                Timeout = defaultTimeout,
+                BaseAddress = new Uri($"http://{ipAddress}/app/"), // Trailing slash must present
             };
         }
 
@@ -86,13 +79,13 @@ namespace TapoDevices
         {
             var localSeed = GenerateLocalSeed();
 
-            var r = await this.client.PostAsync("handshake1", new ByteArrayContent(localSeed));
+            var r = await client.PostAsync("handshake1", new ByteArrayContent(localSeed));
             r.EnsureSuccessStatusCode(); // TODO: ? fallback to SecurePassthrough
 
             var responseContent = await r.Content.ReadAsByteArrayAsync();
             var remoteSeed = responseContent.Skip(0).Take(16).ToArray();
             var serverHash = responseContent.Skip(16).ToArray();
-            var localAuthHash = CreateAuthHash(this.username, this.password);
+            var localAuthHash = CreateAuthHash(username, password);
 
             var ls = new List<byte>();
             ls.AddRange(localSeed);
@@ -110,10 +103,10 @@ namespace TapoDevices
 
                 var payload = SHA256.HashData(handshake2.ToArray());
 
-                var response2 = await this.client.PostAsync("handshake2", new ByteArrayContent(payload));
+                var response2 = await client.PostAsync("handshake2", new ByteArrayContent(payload));
                 response2.EnsureSuccessStatusCode();
 
-                this.klapSession = new KlapCipher(localSeed, remoteSeed, localAuthHash);
+                klapSession = new KlapCipher(localSeed, remoteSeed, localAuthHash);
             }
             else
             {
@@ -150,7 +143,7 @@ namespace TapoDevices
             var publicKeyWrapped = $"-----BEGIN PUBLIC KEY-----\n{Convert.ToBase64String(publicKey)}\n-----END PUBLIC KEY-----\n";
 
             var handshakeRequest = Handshake.CreateRequest(new Handshake.Params { Key = publicKeyWrapped });
-            var handshakeResponse = await this.PostAsync<Handshake.Params, Handshake.Result>(handshakeRequest);
+            var handshakeResponse = await PostAsync<Handshake.Params, Handshake.Result>(handshakeRequest);
             if (handshakeResponse.ErrorCode != (int)ErrorCode.Success)
             {
                 throw new InvalidOperationException($"Handshake error, code {handshakeResponse.ErrorCode} ({((ErrorCode)handshakeResponse.ErrorCode).GetDescription()})."); // TODO: ? proper exception class
@@ -163,26 +156,26 @@ namespace TapoDevices
             var aesIV = encryptionParts.Skip(16).Take(16).ToArray();
 
             var aes = Aes.Create();
-            this.encryptor = aes.CreateEncryptor(aesKey, aesIV);
-            this.decryptor = aes.CreateDecryptor(aesKey, aesIV);
+            encryptor = aes.CreateEncryptor(aesKey, aesIV);
+            decryptor = aes.CreateDecryptor(aesKey, aesIV);
 
-            var hashedUsername = SHA1.HashData(Encoding.UTF8.GetBytes(this.username));
+            var hashedUsername = SHA1.HashData(Encoding.UTF8.GetBytes(username));
             var hashedUsernameHexBytes = Encoding.UTF8.GetBytes(Utils.ToHexString(hashedUsername).ToLower());
             var loginRequest = LoginDevice.CreateRequest(new LoginDevice.Params
             {
                 Username = Convert.ToBase64String(hashedUsernameHexBytes, Base64FormattingOptions.InsertLineBreaks),
-                Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(this.password), Base64FormattingOptions.InsertLineBreaks),
+                Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(password), Base64FormattingOptions.InsertLineBreaks),
             });
 
-            var loginRequestEncoded = Utils.SecureEncode(this.encryptor, loginRequest);
-            var loginResponse = await this.PostAsync<SecurePassthrough.Params, SecurePassthrough.Result>(loginRequestEncoded);
-            var loginDecoded = Utils.SecureDecode<LoginDevice.Result>(this.decryptor, loginResponse.Result);
+            var loginRequestEncoded = Utils.SecureEncode(encryptor, loginRequest);
+            var loginResponse = await PostAsync<SecurePassthrough.Params, SecurePassthrough.Result>(loginRequestEncoded);
+            var loginDecoded = Utils.SecureDecode<LoginDevice.Result>(decryptor, loginResponse.Result);
             if (loginDecoded.ErrorCode != (int)ErrorCode.Success)
             {
                 throw new InvalidOperationException($"Login error, code {loginDecoded.ErrorCode} ({((ErrorCode)loginDecoded.ErrorCode).GetDescription()})."); // TODO: ? proper exception class
             }
 
-            this.token = loginDecoded.Result.Token;
+            token = loginDecoded.Result.Token;
         }
 
         #region Application-level device control
@@ -245,11 +238,11 @@ namespace TapoDevices
 
         #endregion
 
-        private bool IsConnected => this.klapSession != null || (this.encryptor != null && this.decryptor != null && this.token != null);
+        private bool IsConnected => klapSession != null || (encryptor != null && decryptor != null && token != null);
 
         protected void ValidateConnection()
         {
-            if (!this.IsConnected)
+            if (!IsConnected)
             {
                 throw new InvalidOperationException($"No connection to device was established.");
             }
@@ -257,25 +250,29 @@ namespace TapoDevices
 
         protected async Task<TResult> PostSecuredAsync<TRequest, TResult>(TRequest request)
         {
-            this.ValidateConnection();
+            ValidateConnection();
 
             TapoResponse<TResult> decoded;
 
-            if (this.klapSession != null)
+            if (klapSession != null)
             {
-                var payload = this.klapSession.Encrypt(Utils.Serialize(request));
-                var response = await this.client.PostAsync("request?seq=" + this.klapSession.SeqCounter, new ByteArrayContent(payload));
+                var payload = klapSession.Encrypt(Utils.Serialize(request));
+                var response = await client.PostAsync("request?seq=" + klapSession.SeqCounter, new ByteArrayContent(payload));
                 response.EnsureSuccessStatusCode();
 
                 var responseData = await response.Content.ReadAsByteArrayAsync();
-                var decryptedResponse = this.klapSession.Decrypt(responseData);
+                var decryptedResponse = klapSession.Decrypt(responseData);
                 decoded = Utils.Deserialize<TapoResponse<TResult>>(decryptedResponse);
+            }
+            else if (encryptor != null && decryptor != null)
+            {
+                var encoded = Utils.SecureEncode(encryptor, request);
+                var response = await PostAsync<SecurePassthrough.Params, SecurePassthrough.Result>(encoded, token);
+                decoded = Utils.SecureDecode<TResult>(decryptor, response.Result);
             }
             else
             {
-                var encoded = Utils.SecureEncode(this.encryptor, request);
-                var response = await this.PostAsync<SecurePassthrough.Params, SecurePassthrough.Result>(encoded, this.token);
-                decoded = Utils.SecureDecode<TResult>(this.decryptor, response.Result);
+                throw new InvalidOperationException("Command execution error, connection to device was not established.");
             }
 
             if (decoded.ErrorCode != (int)ErrorCode.Success)
@@ -286,13 +283,14 @@ namespace TapoDevices
             return decoded.Result;
         }
 
-        private async Task<TapoResponse<TResult>> PostAsync<TRequest, TResult>(TapoRequest<TRequest> request, string token = null)
+        private async Task<TapoResponse<TResult>> PostAsync<TRequest, TResult>(TapoRequest<TRequest> request, string? token = null)
+            where TRequest : class
         {
             var serialized = Utils.Serialize(request);
             var content = new ByteArrayContent(serialized);
             content.Headers.ContentType = new MediaTypeHeaderValue(Utils.JsonMediaType);
-            var url = String.IsNullOrEmpty(token) ? String.Empty : $"?token={token}";
-            var response = await this.client.PostAsync(url, content);
+            var url = string.IsNullOrEmpty(token) ? string.Empty : $"?token={token}";
+            var response = await client.PostAsync(url, content);
             var responseData = await response.Content.ReadAsByteArrayAsync();
             var deserialized = Utils.Deserialize<TapoResponse<TResult>>(responseData);
             // TODO: ! check var deserialized = await response.Content.ReadFromJsonAsync<TapoResponse<TResult>>(Utils.SerializerOptions);

@@ -10,7 +10,7 @@ namespace TapoDevices
         {
             [JsonPropertyName("device_on")]
             [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-            public bool? DeviceOn { get; set; }
+            public bool? DeviceOn { get; init; }
         }
 
         public class ParamsBulb : Params
@@ -23,7 +23,7 @@ namespace TapoDevices
             /// </remarks>
             [JsonPropertyName("brightness")]
             [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-            public int? Brightness { get; set; }
+            public int? Brightness { get; init; }
 
             /// <summary>
             /// Hue.
@@ -31,7 +31,7 @@ namespace TapoDevices
             /// <remarks>Range 0..359.</remarks>
             [JsonPropertyName("hue")]
             [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-            public int? Hue { get; set; }
+            public int? Hue { get; init; }
 
             /// <summary>
             /// Saturation.
@@ -39,7 +39,7 @@ namespace TapoDevices
             /// <remarks>Range 0..100.</remarks>
             [JsonPropertyName("saturation")]
             [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-            public int? Saturation { get; set; }
+            public int? Saturation { get; init; }
 
             /// <summary>
             /// Color temperature, Kelvins.
@@ -49,7 +49,7 @@ namespace TapoDevices
             /// </remarks>
             [JsonPropertyName("color_temp")]
             [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-            public int? ColorTemperature { get; set; }
+            public int? ColorTemperature { get; init; }
         }
 
         public class Result

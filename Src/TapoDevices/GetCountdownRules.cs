@@ -12,43 +12,43 @@ namespace TapoDevices
         public class ResultStates
         {
             [JsonPropertyName("on")]
-            public bool On { get; set; }
+            public bool On { get; init; }
         }
 
         public class Result
         {
             [JsonPropertyName("enable")]
-            public bool Enable { get; set; }
+            public bool Enable { get; init; }
 
             [JsonPropertyName("countdown_rule_max_count")]
-            public int RulesMaxCount { get; set; }
+            public int RulesMaxCount { get; init; }
 
             [JsonPropertyName("rule_list")]
-            public ResultRule[] Rules { get; set; }
+            public ResultRule[] Rules { get; init; } = [];
         }
 
         public class ResultRule
         {
             [JsonPropertyName("enable")]
-            public bool Enable { get; set; }
+            public bool Enable { get; init; }
 
             [JsonPropertyName("id")]
-            public string Id { get; set; }
+            public string Id { get; init; } = null!;
 
             /// <summary>
             /// Initially set delay before changing state, in seconds.
             /// </summary>
             [JsonPropertyName("delay")]
-            public int Delay { get; set; }
+            public int Delay { get; init; }
 
             /// <summary>
             /// Currently remaining time before changing state, in seconds.
             /// </summary>
             [JsonPropertyName("remain")]
-            public int Remain { get; set; }
+            public int Remain { get; init; }
 
             [JsonPropertyName("desired_states")]
-            public ResultStates DesiredStates { get; set; }
+            public ResultStates DesiredStates { get; init; } = null!;
         }
 
         internal static TapoRequest<Params> CreateRequest() =>

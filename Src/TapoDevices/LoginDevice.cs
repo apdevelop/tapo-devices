@@ -7,16 +7,16 @@ namespace TapoDevices
         public class Params
         {
             [JsonPropertyName("username")]
-            public string Username { get; set; }
+            public string Username { get; init; } = null!;
 
             [JsonPropertyName("password")]
-            public string Password { get; set; }
+            public string Password { get; init; } = null!;
         }
 
         public class Result
         {
             [JsonPropertyName("token")]
-            public string Token { get; set; }
+            public string Token { get; init; } = null!;
         }
 
         internal static TapoRequest<Params> CreateRequest(Params parameters) =>

@@ -23,7 +23,7 @@ namespace TapoDevices
             /// Current day runtime, in minutes.
             /// </summary>
             [JsonPropertyName("today_runtime")]
-            public int TodayRuntimeMinutes { get; set; }
+            public int TodayRuntimeMinutes { get; init; }
 
             /// <summary>
             /// Current day runtime.
@@ -35,7 +35,7 @@ namespace TapoDevices
             /// Current month runtime, in minutes.
             /// </summary>
             [JsonPropertyName("month_runtime")]
-            public int MonthRuntimeMinutes { get; set; }
+            public int MonthRuntimeMinutes { get; init; }
 
             /// <summary>
             /// Current month runtime.
@@ -47,7 +47,7 @@ namespace TapoDevices
             /// Current day energy, Wh.
             /// </summary>
             [JsonPropertyName("today_energy")]
-            public int TodayEnergy { get; set; }
+            public int TodayEnergy { get; init; }
 
             /// <summary>
             /// Current day energy, kWh.
@@ -59,7 +59,7 @@ namespace TapoDevices
             /// Current month energy, Wh.
             /// </summary>
             [JsonPropertyName("month_energy")]
-            public int MonthEnergy { get; set; }
+            public int MonthEnergy { get; init; }
 
             /// <summary>
             /// Current month energy, kWh.
@@ -71,7 +71,7 @@ namespace TapoDevices
             /// Current power, mW.
             /// </summary>
             [JsonPropertyName("current_power")]
-            public int CurrentPowerMilliwatts { get; set; }
+            public int CurrentPowerMilliwatts { get; init; }
 
             /// <summary>
             /// Current power, W.

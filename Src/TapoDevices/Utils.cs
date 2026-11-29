@@ -21,7 +21,8 @@ namespace TapoDevices
         public static string ToHexString(byte[] bytes) =>
             string.Join(string.Empty, bytes.Select(b => b.ToString("X2")));
 
-        public static TapoRequest<TParams> CreateTapoRequest<TParams>(string method, TParams parameters)
+        public static TapoRequest<TParams> CreateTapoRequest<TParams>(string method, TParams? parameters)
+            where TParams : class
         {
             return new TapoRequest<TParams>
             {
@@ -40,12 +41,12 @@ namespace TapoDevices
         public static T Deserialize<T>(byte[] bytes)
         {
             var jsonUtfReader = new Utf8JsonReader(new ReadOnlySpan<byte>(bytes));
-            return JsonSerializer.Deserialize<T>(ref jsonUtfReader, SerializerOptions);
+            return JsonSerializer.Deserialize<T>(ref jsonUtfReader, SerializerOptions)!;
         }
 
         public static T Deserialize<T>(string jsonString)
         {
-            return JsonSerializer.Deserialize<T>(jsonString, SerializerOptions);
+            return JsonSerializer.Deserialize<T>(jsonString, SerializerOptions)!;
         }
 
         public static TapoRequest<SecurePassthrough.Params> SecureEncode<TRequest>(ICryptoTransform encryptor, TRequest request)

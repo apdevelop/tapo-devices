@@ -1,25 +1,23 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Linq;
 
 namespace TapoDevices
 {
     static class EnumExtensionMethods
     {
-        public static string GetDescription(this Enum genericEnum)
+        public static string GetDescription(this Enum value)
         {
-            var genericEnumType = genericEnum.GetType();
-            var memberInfo = genericEnumType.GetMember(genericEnum.ToString());
-            if ((memberInfo != null) && (memberInfo.Length > 0))
+            var fieldInfo = value.GetType().GetField(value.ToString());
+            if (fieldInfo != null)
             {
-                var attribs = memberInfo[0].GetCustomAttributes(typeof(DescriptionAttribute), false);
-                if ((attribs != null) && (attribs.Count() > 0))
+                var attributes = (DescriptionAttribute[])fieldInfo.GetCustomAttributes(typeof(DescriptionAttribute), false);
+                if (attributes.Length > 0)
                 {
-                    return ((DescriptionAttribute)attribs.ElementAt(0)).Description;
+                    return attributes[0].Description;
                 }
             }
 
-            return genericEnum.ToString();
+            return value.ToString(); // Fallback
         }
     }
 }

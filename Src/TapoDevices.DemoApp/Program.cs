@@ -75,10 +75,10 @@ namespace TapoDevices.DemoApp
             Console.WriteLine($"{info.Type}  {info.Model}  '{info.Nickname}'");
             Console.WriteLine($"HW={info.HardwareVersion}  FW={info.FirmwareVersion}");
             Console.WriteLine($"IP={info.IPAddress}  MAC={info.MacAddress}  SSID ='{info.SSID}'  RSSI={info.Rssi}");
-            Console.WriteLine($"Brightness={info.Brightness}  Color={info.ColorTemperature}  Color range={info.ColorTemperatureRange[0]}..{info.ColorTemperatureRange[1]}");
+            Console.WriteLine($"Brightness={info.Brightness}  Color={info.ColorTemperature}" + (info.ColorTemperatureRange.Length == 2 ? $"  Color range={info.ColorTemperatureRange[0]}..{info.ColorTemperatureRange[1]}" : string.Empty));
 
             var deviceTime = await bulb.GetDeviceTimeAsync();
-            Console.WriteLine($"Time={DateTimeOffset.FromUnixTimeSeconds(deviceTime.Timestamp).LocalDateTime} UTC{(deviceTime.TimeDiff >= 0 ? "+" : "")}{deviceTime.TimeDiff / 60} '{deviceTime.Region}'");
+            Console.WriteLine($"Time={DateTimeOffset.FromUnixTimeSeconds(deviceTime.Timestamp).LocalDateTime} UTC{(deviceTime.TimeDiff >= 0 ? "+" : string.Empty)}{deviceTime.TimeDiff / 60} '{deviceTime.Region}'");
 
             var usage = await bulb.GetDeviceUsageAsync();
             Console.WriteLine($"Usage={usage.TimeUsage.Today}/{usage.TimeUsage.Past7}/{usage.TimeUsage.Past30}");

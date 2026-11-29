@@ -15,19 +15,19 @@ namespace TapoDevices
             /// Device time, in Unix seconds.
             /// </summary>
             [JsonPropertyName("timestamp")]
-            public long Timestamp { get; set; }
+            public long Timestamp { get; init; }
 
             /// <summary>
             /// Offset from UTC, in minutes.
             /// </summary>
             [JsonPropertyName("time_diff")]
-            public int TimeDiff { get; set; }
+            public int TimeDiff { get; init; }
 
             /// <summary>
             /// Timezone name.
             /// </summary>
             [JsonPropertyName("region")]
-            public string Region { get; set; }
+            public string Region { get; init; } = null!;
         }
 
         internal static TapoRequest<Params> CreateRequest() =>
