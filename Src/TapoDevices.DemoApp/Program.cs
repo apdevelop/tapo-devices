@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Threading.Tasks;
 
-namespace TapoDevicesDemoApp
+namespace TapoDevices.DemoApp
 {
     static class Program
     {
         static async Task Main(string[] args)
         {
             // Tapo account credentials (email and password) from command line arguments
-            var factory = new TapoDevices.TapoDeviceFactory(args[0], args[1]);
+            var factory = new TapoDeviceFactory(args[0], args[1]);
 
             var plug = factory.CreatePlug("192.168.1.234", TimeSpan.FromSeconds(3));
             var bulb = factory.CreateBulb("192.168.1.75");
@@ -20,7 +20,7 @@ namespace TapoDevicesDemoApp
             Console.ReadKey();
         }
 
-        private static async Task ControlPlug(TapoDevices.TapoPlug plug)
+        private static async Task ControlPlug(TapoPlug plug)
         {
             await plug.ConnectAsync();
 
@@ -66,7 +66,7 @@ namespace TapoDevicesDemoApp
             await Task.Delay(TimeSpan.FromSeconds(3));
         }
 
-        private static async Task ControlBulb(TapoDevices.TapoBulb bulb)
+        private static async Task ControlBulb(TapoBulb bulb)
         {
             await bulb.ConnectAsync();
 
@@ -93,7 +93,7 @@ namespace TapoDevicesDemoApp
             await Task.Delay(TimeSpan.FromSeconds(2));
 
             await bulb.SetParametersAsync(
-                new TapoDevices.SetDeviceInfo.ParamsBulb
+                new SetDeviceInfo.ParamsBulb
                 {
                     Brightness = 5,
                     Hue = 120,
