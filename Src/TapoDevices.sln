@@ -12,6 +12,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Docs", "Docs", "{1804AF89-B
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TapoDevices.DemoApp", "TapoDevices.DemoApp\TapoDevices.DemoApp.csproj", "{391322C8-FFF4-5738-B1C8-55963C484C66}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TapoDevices.MqttBridge", "TapoDevices.MqttBridge\TapoDevices.MqttBridge.csproj", "{39E5B556-041B-4F91-B523-344749017514}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,6 +28,10 @@ Global
 		{391322C8-FFF4-5738-B1C8-55963C484C66}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{391322C8-FFF4-5738-B1C8-55963C484C66}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{391322C8-FFF4-5738-B1C8-55963C484C66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39E5B556-041B-4F91-B523-344749017514}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39E5B556-041B-4F91-B523-344749017514}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39E5B556-041B-4F91-B523-344749017514}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39E5B556-041B-4F91-B523-344749017514}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
